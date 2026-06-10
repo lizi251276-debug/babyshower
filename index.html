@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Shower de Joao</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(180deg,#dff1ff,#ffffff);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;}
+.card{background:#fff;max-width:650px;width:100%;padding:35px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.15);text-align:center;}
+h1{color:#4b89dc;margin-bottom:10px;}
+.subtitle{font-size:18px;color:#666;margin-bottom:25px;}
+.baby{font-size:70px;margin-bottom:10px;}
+.info{font-size:18px;line-height:1.8;color:#444;margin-bottom:20px;}
+.countdown{background:#eef7ff;padding:15px;border-radius:15px;margin-bottom:25px;font-size:20px;font-weight:bold;color:#4b89dc;}
+input{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:15px;}
+.btn{display:block;width:100%;padding:15px;margin-top:10px;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;text-decoration:none;color:white;}
+.location{background:#4285F4;}
+.yes{background:#28a745;}
+.no{background:#dc3545;}
+.gift{margin-top:25px;padding:15px;background:#f7fbff;border-radius:15px;}
+.parents{margin-top:20px;font-weight:bold;font-size:20px;color:#4b89dc;}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="baby">🧸💙👶</div>
+<h1>Baby Shower de Joao</h1>
+<p class="subtitle">Un pequeño milagro está en camino...</p>
+<div class="countdown" id="contador">Cargando cuenta regresiva...</div>
+<div class="info">
+📅 <strong>08 de agosto de 2026</strong><br>
+🕠 <strong>5:30 p.m.</strong><br>
+📍 <strong>Martín Aranguri 337, Comas</strong>
+</div>
+<a class="btn location" href="https://maps.app.goo.gl/FJeogSRvxhPFusbD7?g_st=ic" target="_blank">📍 Ver ubicación</a>
+<br>
+<input type="text" id="nombre" placeholder="Escribe tu nombre">
+<button class="btn yes" onclick="confirmar('SI')">✅ Sí asistiré</button>
+<button class="btn no" onclick="confirmar('NO')">❌ No podré asistir</button>
+<div class="gift">
+💝 <strong>Lluvia de sobres</strong><br><br>
+Yape / Plin:<br>
+<strong>935 318 863</strong><br>
+Ruth Janampa
+</div>
+<div class="parents">Melissa & Abner</div>
+</div>
+<script>
+const scriptURL="https://script.google.com/macros/s/AKfycbzZIUyRkB04HK1Ep_-wmCntmzcuIoglMWo3k22k4foFsTpxScjP7MpUix3zi8uKjCM1/exec";
+function confirmar(respuesta){
+const nombre=document.getElementById("nombre").value.trim();
+if(nombre===""){alert("Por favor ingresa tu nombre.");return;}
+window.location.href=scriptURL+"?nombre="+encodeURIComponent(nombre)+"&respuesta="+respuesta;
+}
+function actualizarContador(){
+const fechaEvento=new Date("August 08, 2026 17:30:00").getTime();
+const ahora=new Date().getTime();
+const diferencia=fechaEvento-ahora;
+const dias=Math.floor(diferencia/(1000*60*60*24));
+const horas=Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+const minutos=Math.floor((diferencia%(1000*60*60))/(1000*60));
+document.getElementById("contador").innerHTML="⏳ Faltan "+dias+" días, "+horas+" horas y "+minutos+" minutos";
+}
+setInterval(actualizarContador,1000);
+actualizarContador();
+</script>
+</body>
+</html>
